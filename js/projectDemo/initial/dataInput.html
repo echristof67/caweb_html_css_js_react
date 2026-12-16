@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily measurement</title>
+<style>
+    body, input, button {font-family: Verdana;font-size: 12pt;}
+    fieldset {width: 600px;border:red solid 1px;line-height:32px;}
+    label {display:inline-block;width: 130px;}
+    input, button {display: inline-block; width: 160px;box-sizing: border-box;} 
+    a {text-decoration: none;color: inherit;}
+</style>
+<script>
+
+
+
+
+
+</script>
+</head>
+<body>
+<nav><a href="tableData.html">[ Display your data ]</a></nav>
+<h1>Daily measurement</h1>  
+<h2>Daily Data Collection Form</h2> 
+<form id="dataCollectionForm">
+<fieldset>
+<legend>Data input</legend>
+<label for="measurementDate">Today's date</label><input type="date" id="measurementDate"><br>
+<label for="measuredValue">Today's value</label><input type="number" min="0" step="1" id="measuredValue"><br>
+<button type="button">Save</button>
+</fieldset>
+</form>
+</body>
+</html>
