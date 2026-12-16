@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data list</title>
+<style>
+    body {font-family: Verdana;font-size: 12pt;}
+    a {text-decoration: none;color: inherit;}
+    #main {table-layout: auto;width:600px;border: 1px solid black;border-collapse: collapse;}
+    th, td {border: 1px solid black;}
+</style>
+<script>
+
+let dailyDataList=new Array();
+let cumulativeMeasuredValue=0;
+
+//lecture données enregistrées localStorage
+dataString=localStorage.getItem('dailyDataList');
+if(dataString!=null){
+	dailyDataList=JSON.parse(dataString);
+}
+
+document.onreadystatechange=function(){
+if(document.readyState=="complete"){
+displayDailyDataList();	
+}
+}//fin onreadystatechange
+
+function displayDailyDataList(){
+
+let codeHTML="<table><thead><tr><th>Date</th><th>Measured value</th></tr></thead><tbody>";
+
+dailyDataList.forEach(function(item,index){
+cumulativeMeasuredValue+=parseInt(item.measuredValue);
+codeHTML+=`<tr><td>${item.measurementDate}</td><td>${item.measuredValue}</td></tr>`;
+});
+
+
+codeHTML+="</tbody></table>";
+
+//dynamic HTML writing
+//https://developer.mozilla.org/fr/docs/Web/API/Element/insertAdjacentHTML
+document.getElementById('main').insertAdjacentHTML('afterbegin',codeHTML);
+document.getElementById('main').insertAdjacentHTML('beforeend',"<p>Cumulative index : "+cumulativeMeasuredValue+'</p>');
+
+}//end func displayDailyDataList
+
+</script>
+</head>
+<body>
+<nav><a href="dataInput.html">[ Display your data ]</a></nav>
+<h1>Daily measurement</h1>  
+<h2>Daily Data Collection</h2> 
+
+<section id="main"></section>	
+
+</body>
+</html>

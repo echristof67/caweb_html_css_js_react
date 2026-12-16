@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily measurement</title>
+<style>
+    body, input, button {font-family: Verdana;font-size: 12pt;}
+    fieldset {width: 600px;border:red solid 1px;line-height:32px;}
+    label {display:inline-block;width: 130px;}
+    input, button {display: inline-block; width: 160px;box-sizing: border-box;} 
+    a {text-decoration: none;color: inherit;}
+</style>
+<script>
+
+
+function saveData(){
+
+//array of saved data
+let dailyDataList=new Array();//initial empty array
+
+//lecture localStorage : getItem(), if any data saved
+//https://developer.mozilla.org/fr/docs/Web/API/Storage/getItem
+dataString=localStorage.getItem('dailyDataList');
+if(dataString!=null){
+	dailyDataList=JSON.parse(dataString);
+}
+
+
+//reading webform new data
+const measurementDate=document.getElementById("measurementDate").value;
+const measuredValue=document.getElementById("measuredValue").value;
+
+console.log(`measurementDate : ${measurementDate}, measuredValue ${measuredValue}`);
+
+
+//webform data to JSON data
+const newDaiyDataID=dailyDataList.length+1;//identifier = PK auto incremented
+const newDailyData={"dailyDataID":newDaiyDataID,measurementDate,measuredValue};
+//const newDailyData={"daiyDataID":newDaiyDataID,"measurementDate":measurementDate,"measuredValue":measuredValue};
+
+console.log(newDailyData);
+
+//adding new data to movieList: push()
+//https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/Array/push
+dailyDataList.push(newDailyData);
+console.log(dailyDataList);
+
+//writing the localStorage
+dailyDataListString=JSON.stringify(dailyDataList);
+console.log(dailyDataListString);
+
+localStorage.setItem('dailyDataList',dailyDataListString);
+
+//reset webform
+//https://developer.mozilla.org/fr/docs/Web/API/HTMLFormElement/reset
+document.getElementById('dataCollectionForm').reset();
+
+}//end func
+</script>
+</head>
+<body>
+<nav><a href="tableData.html">[ Display your data ]</a></nav>
+<h1>Daily measurement</h1>  
+<h2>Daily Data Collection Form</h2> 
+<form id="dataCollectionForm">
+<fieldset>
+<legend>Data input</legend>
+<label for="measurementDate">Today's date</label><input type="date" id="measurementDate"><br>
+<label for="measuredValue">Today's value</label><input type="number" min="0" step="1" id="measuredValue"><br>
+<button type="button" onclick="saveData()">Save</button>
+</fieldset>
+</form>
+</body>
+</html>
